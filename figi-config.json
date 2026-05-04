@@ -1,0 +1,5 @@
+{
+  "supabaseUrl": "https://pobuzkopxbxthlypulxs.supabase.co",
+  "supabaseAnonKey": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBvYnV6a29weGJ4dGhseXB1bHhzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzc5MDY5OTksImV4cCI6MjA5MzQ4Mjk5OX0.uYGeFmCoIGW3sIGXoyoppIzuNGlmbKHPHWgM8pNKrcU",
+  "tableName": "figi_shares"
+}
