@@ -7,91 +7,186 @@
   <style>
     :root {
       --blue: #155dfc;
-      --ink: #0f172a;
-      --muted: #64748b;
-      --line: #dbe5f2;
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --ink: #1c1c1e; /* iOS standard dark text */
+      --muted: #8e8e93; /* iOS standard muted gray */
+      --line: rgba(0, 0, 0, 0.08);
+      /* Use Apple's system fonts with smooth rendering */
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
     }
-    * { box-sizing: border-box; }
+
+    * { 
+      box-sizing: border-box; 
+      margin: 0;
+      padding: 0;
+    }
+
     body {
       min-height: 100vh;
-      margin: 0;
       display: grid;
       place-items: center;
-      background:
-        radial-gradient(circle at 20% 10%, #eaf1ff 0, transparent 34%),
-        linear-gradient(135deg, #f8fafc 0%, #ffffff 50%, #edf4ff 100%);
+      /* Vibrant macOS-style abstract mesh background */
+      background: 
+        radial-gradient(at 0% 0%, #ffedf4 0px, transparent 50%),
+        radial-gradient(at 90% 10%, #e0f2fe 0px, transparent 50%),
+        radial-gradient(at 100% 100%, #fdf4ff 0px, transparent 50%),
+        radial-gradient(at 0% 100%, #eff6ff 0px, transparent 50%);
+      background-color: #f4f5f7;
       color: var(--ink);
     }
+
+    /* The "Material" Glass Card */
     main {
-      width: min(92vw, 460px);
+      width: min(92vw, 420px);
       text-align: center;
-      animation: rise 360ms ease-out both;
+      padding: 48px 32px;
+      background: rgba(255, 255, 255, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      border-radius: 36px;
+      /* Advanced layered shadows for true depth */
+      box-shadow: 
+        0 40px 80px rgba(0, 0, 0, 0.07), 
+        0 10px 20px rgba(0, 0, 0, 0.04), 
+        inset 0 1px 0 rgba(255, 255, 255, 1);
+      /* Frosted glass blur */
+      backdrop-filter: blur(40px) saturate(180%);
+      -webkit-backdrop-filter: blur(40px) saturate(180%);
+      animation: rise 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
     }
+
+    /* Integrated Custom Logo */
     .logo {
-      color: var(--blue);
-      font-size: 52px;
-      font-weight: 950;
-      margin-bottom: 10px;
+      width: 140px;
+      height: auto;
+      margin-bottom: 24px;
+      filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.06));
     }
+
+    h1 {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      margin-bottom: 8px;
+    }
+
+    p.subtitle {
+      font-size: 15px;
+      color: var(--muted);
+      margin-bottom: 32px;
+      font-weight: 500;
+    }
+
     form {
       display: flex;
-      gap: 10px;
-      padding: 10px;
-      background: rgba(255,255,255,.84);
-      border: 1px solid var(--line);
-      border-radius: 24px;
-      box-shadow: 0 24px 70px rgba(15, 23, 42, .12);
-      backdrop-filter: blur(16px);
+      flex-direction: column;
+      gap: 16px;
     }
+
+    /* iOS Styled Input Container */
     input {
-      min-width: 0;
-      flex: 1;
-      border: 0;
-      outline: 0;
-      border-radius: 16px;
-      padding: 16px 18px;
-      background: #f8fafc;
+      width: 100%;
+      border: 1px solid rgba(0, 0, 0, 0.05);
+      outline: none;
+      border-radius: 18px;
+      padding: 18px 20px;
+      background: rgba(0, 0, 0, 0.03); /* Subtle inset look */
       color: var(--ink);
-      font-size: 24px;
-      font-weight: 900;
-      letter-spacing: 5px;
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: 8px;
       text-align: center;
       text-transform: uppercase;
+      box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.02);
+      transition: all 0.2s ease;
     }
+
+    input::placeholder {
+      color: #c7c7cc; /* iOS standard placeholder */
+      font-weight: 600;
+    }
+
+    /* Input Focus State (macOS Focus Ring) */
+    input:focus {
+      background: #ffffff;
+      border-color: rgba(21, 93, 252, 0.3);
+      box-shadow: 0 0 0 4px rgba(21, 93, 252, 0.15);
+    }
+
+    /* Primary Action Button */
     button {
-      border: 0;
-      border-radius: 16px;
-      padding: 0 20px;
+      border: none;
+      border-radius: 18px;
+      padding: 18px 20px;
       background: var(--blue);
       color: white;
-      font-size: 16px;
-      font-weight: 900;
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.3px;
       cursor: pointer;
-      transition: transform 140ms ease, background 140ms ease;
+      box-shadow: 0 8px 20px rgba(21, 93, 252, 0.25);
+      transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1), background 0.2s ease, box-shadow 0.2s ease;
     }
-    button:hover { transform: translateY(-1px); background: #0f49cf; }
-    button:disabled { opacity: .65; cursor: wait; transform: none; }
+
+    button:hover { 
+      background: #0f49cf; 
+      box-shadow: 0 10px 24px rgba(21, 93, 252, 0.3);
+    }
+
+    /* The iOS "Squish" active effect */
+    button:active {
+      transform: scale(0.96);
+      box-shadow: 0 4px 10px rgba(21, 93, 252, 0.2);
+    }
+
+    button:disabled { 
+      opacity: 0.5; 
+      cursor: not-allowed; 
+      transform: none; 
+      box-shadow: none;
+    }
+
     #message {
-      min-height: 24px;
-      margin-top: 18px;
+      min-height: 20px;
+      margin-top: 24px;
       color: var(--muted);
-      font-weight: 750;
+      font-size: 14px;
+      font-weight: 600;
+      transition: color 0.3s ease;
     }
+
+    /* Smooth entry animation */
     @keyframes rise {
-      from { opacity: 0; transform: translateY(14px) scale(.98); }
+      from { opacity: 0; transform: translateY(20px) scale(0.97); }
       to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* iOS Haptic/Error Shake Animation */
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-6px); }
+      40% { transform: translateX(6px); }
+      60% { transform: translateX(-6px); }
+      80% { transform: translateX(6px); }
+    }
+    
+    .error-shake { 
+      animation: shake 0.4s cubic-bezier(.36,.07,.19,.97) both; 
     }
   </style>
 </head>
 <body>
-  <main>
-    <div class="logo">FiGi</div>
+  <main id="card">
+    <img src="https://i.ibb.co/JLgP5zr/use-155-DFC-and-google-raimbow-202605032243-Photoroom.png" alt="FiGi Logo" class="logo">
+    <h1>Download Lesson</h1>
+    <p class="subtitle">Enter the class code to continue</p>
+    
     <form id="download-form">
       <input id="code" maxlength="5" autocomplete="off" placeholder="A7K92" aria-label="Share code">
-      <button id="download-button" type="submit">⬇️ Download</button>
+      <button id="download-button" type="submit">Download PDF</button>
     </form>
-    <div id="message">Enter the 5-character class code.</div>
+    
+    <div id="message"></div>
   </main>
 
   <script>
@@ -105,6 +200,7 @@
     const input = document.querySelector("#code");
     const button = document.querySelector("#download-button");
     const message = document.querySelector("#message");
+    const card = document.querySelector("#card");
 
     async function loadConfig() {
       const response = await fetch("./figi-config.json", { cache: "no-store" });
@@ -112,21 +208,32 @@
       config = await response.json();
     }
 
-    function setMessage(text) {
+    function setMessage(text, isError = false) {
       message.textContent = text;
+      message.style.color = isError ? '#ff3b30' : 'var(--muted)'; // iOS standard red for errors
+    }
+
+    function triggerShake() {
+      card.classList.remove("error-shake");
+      void card.offsetWidth; // Trigger reflow to restart animation
+      card.classList.add("error-shake");
     }
 
     form.addEventListener("submit", async (event) => {
       event.preventDefault();
       const code = input.value.trim().toUpperCase();
+      
+      // Input Validation with Shake Animation
       if (code.length !== 5) {
-        setMessage("Please enter a 5-character code.");
+        triggerShake();
+        setMessage("Please enter a valid 5-character code.", true);
         input.focus();
         return;
       }
 
       button.disabled = true;
       setMessage("Finding your PDF...");
+      button.textContent = "Locating..."; // Dynamic button state
 
       try {
         if (!config.supabaseUrl || !config.supabaseAnonKey) {
@@ -134,6 +241,7 @@
         }
         const now = new Date().toISOString();
         const endpoint = `${config.supabaseUrl}/rest/v1/${config.tableName}?select=file_url,expires_at&code=eq.${encodeURIComponent(code)}&expires_at=gt.${encodeURIComponent(now)}&limit=1`;
+        
         const response = await fetch(endpoint, {
           headers: {
             apikey: config.supabaseAnonKey,
@@ -146,18 +254,35 @@
         }
 
         const rows = await response.json();
+        
         if (!rows.length) {
-          setMessage("No active PDF found for that code.");
+          triggerShake();
+          setMessage("No active PDF found for that code.", true);
+          button.textContent = "Download PDF";
           return;
         }
 
         setMessage("Download starting...");
-        window.location.href = rows[0].file_url;
+        button.textContent = "Success!";
+        button.style.backgroundColor = "#34c759"; // iOS success green
+        
+        setTimeout(() => {
+          window.location.href = rows[0].file_url;
+        }, 300);
+
       } catch (error) {
         console.error(error);
-        setMessage("Could not download. Please check the code.");
+        triggerShake();
+        setMessage("Could not download. Please check the code.", true);
+        button.textContent = "Download PDF";
       } finally {
         button.disabled = false;
+        // Reset button color after a delay if it failed
+        setTimeout(() => {
+            if(button.textContent !== "Success!") {
+                button.style.backgroundColor = "";
+            }
+        }, 1000);
       }
     });
   </script>
